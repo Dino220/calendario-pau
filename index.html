@@ -282,7 +282,7 @@ const CONFIG = {
    "audio"  -> { tipo, titulo, mensaje, audio }       audio: enlace https a un .mp3 o .m4a
    "cupon"  -> { tipo, titulo, detalle, codigo }      el nombre se toma de CONFIG.nombre */
 const MENSAJES = {
-  1:  { tipo: "texto", titulo: "Día 1", mensaje: "Escribe aquí tu primer mensaje 💜" },
+  1:  { tipo: "texto", titulo: "Aquí empieza tu camino", mensaje: "Pau, este es el comienzo de algo bonito. Cada puerta guarda una razón para recordarte lo mucho que significas para mí. Abre la primera y empecemos juntos. 💜🎄" },
   // 2:  { tipo: "foto",  titulo: "Día 2", mensaje: "...", imagen: "https://..." },
   // 3:  { tipo: "audio", titulo: "Día 3", mensaje: "...", audio: "https://..." },
   // 4:  { tipo: "cupon", titulo: "Cupón", detalle: "Una cena que tú elijas", codigo: "NAVIDAD-01" },
@@ -297,6 +297,14 @@ const MENSAJES = {
   17: { tipo: "texto", titulo: "Día 17", mensaje: "Eres importante para mí en todo sentido. Gracias por hacerme sentir tan querido. 🎄" },
   18: { tipo: "texto", titulo: "Día 18", mensaje: "Hay muchas cosas que aprecio de ti, pero lo que más me gusta es lo auténtica que eres. 🌟" },
   21: { tipo: "texto", titulo: "Día 21", mensaje: "Gracias por confiar en mí y seguir a mi lado en los días difíciles y en los buenos. 💜" },
+  3:  { tipo: "cupon", titulo: "Cupón de película", detalle: "Tú eliges la película y yo pongo las palomitas 🍿", codigo: "PELI-03" },
+  5:  { tipo: "cupon", titulo: "Cupón de juego", detalle: "Una partida de juego de mesa que tú elijas 🎲", codigo: "JUEGO-05" },
+  7:  { tipo: "cupon", titulo: "Día de sushi", detalle: "Un día de sushi, tú eliges el lugar 🍣 (sé buena conmigo 😉)", codigo: "SUSHI-07" },
+  10: { tipo: "cupon", titulo: "Cupón de paseo", detalle: "Un paseo juntos, sin prisa, a donde tú quieras 🌙", codigo: "PASEO-10" },
+  11: { tipo: "cupon", titulo: "Cupón de postre", detalle: "Tú eliges el postre de la semana 🍰", codigo: "POSTRE-11" },
+  19: { tipo: "cupon", titulo: "Cupón de mimos", detalle: "Una tarde de mimos sin interrupciones 💜", codigo: "MIMOS-19" },
+  20: { tipo: "cupon", titulo: "Cupón de cafés", detalle: "Una mañana de café y conversación juntos ☕", codigo: "CAFE-20" },
+  23: { tipo: "cupon", titulo: "Cupón de abrazo", detalle: "Un abrazo de 10 minutos, sin soltarte 🤗", codigo: "ABRAZO-23" },
   24: { tipo: "texto", titulo: "Día 24", mensaje: "Te quiero muchísimo, Pau. Me hace inmensamente feliz estar en tu vida. Feliz Navidad 🎄" }
 };
 
@@ -357,7 +365,8 @@ function construirCuerpo(c) {
     a.src = c.audio;
     frag.appendChild(a);
   }
-  if (c.mensaje) frag.appendChild(el("p", c.mensaje));
+  const texto = c.mensaje || ((c.tipo === "foto" || c.tipo === "audio") ? "Te quiero mucho 💜 Disfruta mucho este día conmigo" : "");
+  if (texto) frag.appendChild(el("p", texto));
 
   if (c.tipo === "cupon") {
     const box = el("div", undefined, "cupon");
